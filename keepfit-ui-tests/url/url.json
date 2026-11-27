@@ -1,0 +1,21 @@
+{
+  "baseUrl": "http://localhost:5173",
+  "apiUrl": "http://localhost:8000",
+  "pages": {
+    "landing": "/",
+    "dashboard": "/dashboard",
+    "steps": "/steps",
+    "dietPlans": "/diet",
+    "profile": "/profile"
+  },
+  "api": {
+    "health": "/api/health",
+    "register": "/api/auth/register",
+    "login": "/api/auth/login",
+    "guest": "/api/auth/guest",
+    "me": "/api/auth/me",
+    "profile": "/api/profile",
+    "steps": "/api/steps",
+    "dietPlans": "/api/diet-plans"
+  }
+}

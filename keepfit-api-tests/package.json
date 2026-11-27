@@ -1,0 +1,19 @@
+{
+  "name": "keepfit-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright API test automation for the Keep Fit REST API (service object pattern)",
+  "scripts": {
+    "test": "playwright test -c config/playwright.config.js",
+    "test:health": "playwright test -c config/playwright.config.js tests/00-health.spec.js",
+    "test:auth": "playwright test -c config/playwright.config.js tests/01-auth.spec.js",
+    "test:profile": "playwright test -c config/playwright.config.js tests/02-profile.spec.js",
+    "test:steps": "playwright test -c config/playwright.config.js tests/03-steps.spec.js",
+    "test:diet": "playwright test -c config/playwright.config.js tests/04-diet-plans.spec.js",
+    "test:security": "playwright test -c config/playwright.config.js tests/05-security.spec.js",
+    "report": "playwright show-report reports/html-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}

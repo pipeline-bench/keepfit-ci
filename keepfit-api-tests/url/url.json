@@ -1,0 +1,23 @@
+{
+  "apiUrl": "http://127.0.0.1:8000",
+  "docs": "/docs",
+  "openapi": "/openapi.json",
+  "endpoints": {
+    "health": "/api/health",
+    "register": "/api/auth/register",
+    "login": "/api/auth/login",
+    "guest": "/api/auth/guest",
+    "upgrade": "/api/auth/upgrade",
+    "me": "/api/auth/me",
+    "profile": "/api/profile",
+    "metrics": "/api/profile/metrics",
+    "steps": "/api/steps",
+    "stepEntry": "/api/steps/{id}",
+    "stepsPreview": "/api/steps/preview",
+    "stepsSummary": "/api/steps/summary",
+    "dietPlans": "/api/diet-plans",
+    "dietPlan": "/api/diet-plans/{id}",
+    "meals": "/api/diet-plans/{id}/meals",
+    "meal": "/api/diet-plans/{id}/meals/{mealId}"
+  }
+}

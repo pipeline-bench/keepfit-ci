@@ -1,0 +1,22 @@
+{
+  "name": "keepfit-ui-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright UI test automation for the Keep Fit web app (Page Object Model)",
+  "scripts": {
+    "test": "playwright test -c config/playwright.config.js",
+    "test:headed": "playwright test -c config/playwright.config.js --headed",
+    "test:ui": "playwright test -c config/playwright.config.js --ui",
+    "test:smoke": "playwright test -c config/playwright.config.js tests/00-smoke.spec.js",
+    "test:login": "playwright test -c config/playwright.config.js tests/01-login.spec.js",
+    "test:dashboard": "playwright test -c config/playwright.config.js tests/02-dashboard.spec.js",
+    "test:profile": "playwright test -c config/playwright.config.js tests/03-profile.spec.js",
+    "test:diet": "playwright test -c config/playwright.config.js tests/04-diet-plan.spec.js",
+    "test:steps": "playwright test -c config/playwright.config.js tests/05-steps.spec.js",
+    "report": "playwright show-report reports/html-report",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0"
+  }
+}
