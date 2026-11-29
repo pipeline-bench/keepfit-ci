@@ -1,0 +1,29 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Start API
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python manage.py migrate
+          nohup uvicorn api.main:app --port 8000 > api.log 2>&1 &
+          curl -sf --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/health
+      - name: API tests
+        working-directory: keepfit-api-tests
+        env:
+          WORKERS: __   # decide from the measurements in docs/ci-decision.md
+          RETRIES: __
+        run: npm ci && npx playwright test -c config/playwright.config.js --fully-parallel --workers=$WORKERS --retries=$RETRIES
+      - if: failure()
+        run: cat backend/api.log

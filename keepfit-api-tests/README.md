@@ -80,3 +80,50 @@ Suggested fix in `backend/api/routers/auth.py › upgrade_guest`:
 if data.email and User.objects.filter(email__iexact=data.email).exclude(id=user.id).exists():
     raise HTTPException(400, "An account with this email already exists. Please log in.")
 ```
+
+## CI investigation – command checklist
+
+Prepared before the recording so every run uses exactly the same command. Run them in order.
+
+```shell
+# 1  PyCharm terminal (repository root): new branch
+git switch -c ci/parallel-api-tests
+
+# 2  Terminal app: start the API and keep its log
+cd ~/Desktop/keepfit-ci/backend && .venv/bin/python -m uvicorn api.main:app --port 8000 --reload 2>&1 | tee /tmp/api.log
+
+# 3  PyCharm terminal: go to the API tests
+cd keepfit-api-tests
+
+# 4  Serial baseline (290 runs)
+npx playwright test -c config/playwright.config.js --repeat-each=5
+
+# 5  Parallel, 4 workers (no fix) – also used again after each code change
+npx playwright test -c config/playwright.config.js --repeat-each=5 --workers=4 --fully-parallel
+
+# 6  Where the server errors come from
+grep "routers/" /tmp/api.log | sort | uniq -c
+
+# 7  Parallel with 2 retries
+npx playwright test -c config/playwright.config.js --repeat-each=5 --workers=4 --fully-parallel --retries=2
+
+# 8  Parallel, 8 workers
+npx playwright test -c config/playwright.config.js --repeat-each=5 --workers=8 --fully-parallel
+
+# 9  Commit and push the branch (from the repository root)
+cd .. && git add -A && git commit -m "Parallel API tests in CI" && git push -u origin HEAD
+
+# 10 Open the pull request and watch the check
+gh pr create --fill
+gh pr checks --watch
+
+# 11 Open the pull request in the browser
+gh pr view --web
+
+# 12 Merge after the required check passes
+gh pr merge --squash --delete-branch
+
+# 13 Verify on main (290 runs with the merged config)
+git switch main && git pull
+cd keepfit-api-tests && npx playwright test -c config/playwright.config.js --repeat-each=5
+```
