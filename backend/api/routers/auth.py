@@ -34,8 +34,10 @@ def register(data: RegisterIn):
         raise HTTPException(400, "This username is already taken.")
     if data.email and User.objects.filter(email__iexact=data.email).exists():
         raise HTTPException(400, "An account with this email already exists. Please log in.")
+    user= User(username=data.username, email=data.email)
+    user.set_password(data.password) # hash before the transaction
     with transaction.atomic():
-        user = User.objects.create_user(username=data.username, email=data.email, password=data.password)
+        user.save()
         Profile.objects.create(user=user, full_name=data.full_name)
     return token_response(user)
 

@@ -14,8 +14,8 @@ module.exports = defineConfig({
   globalSetup: require.resolve('../utils/globalSetup.js'),
 
   // The app uses one SQLite database, so run tests one by one for stable results.
-  fullyParallel: false,
-  workers: 1,
+  fullyParallel: true,
+  workers: 4,
   retries: 0,
   timeout: 30_000,
   expect: { timeout: 5_000 },

@@ -1,4 +1,4 @@
-Django>=5.0,<6.0
+Django>=5.1,<6.0
 fastapi>=0.110
 uvicorn[standard]>=0.29
 pydantic>=2.6
